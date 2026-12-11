@@ -1,0 +1,9 @@
+# 换行与文本属性：保证跨机器一致，批处理/脚本在 Windows 检出时仍是 CRLF
+* text=auto
+
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.docx binary
+*.doc binary

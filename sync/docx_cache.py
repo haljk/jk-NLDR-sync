@@ -130,7 +130,8 @@ def cmd_convert(a):
     if not todo:
         print("没有需要转换的旧版 .doc")
         return
-    listfile = os.path.join(DATA, "convert_list.txt")
+    listfile = os.path.join(DATA, "cache", "convert_list.txt")
+    os.makedirs(os.path.dirname(listfile), exist_ok=True)
     with open(listfile, "w", encoding="utf-8") as fh:
         for b in todo:
             fh.write("%s|%s\n" % (os.path.join(CACHE, b + ".doc"),

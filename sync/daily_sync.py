@@ -9,7 +9,7 @@
 
 安全约束：
   * 默认只演练（dry-run），加 --apply 才真正动文件
-  * 不删除任何文件，"移出"= 搬到 归档_非现行有效/<年月>/ 下，可复原
+  * 不删除任何文件，"移出"= 搬到 归档/非现行有效/<年月>/ 下，可复原
   * "待复核"（同名不同版本、身份不明）一律不自动处理，只列给人看
 
 用法：
@@ -35,10 +35,18 @@ DATA = os.path.join(ROOT, "data")
 REPORT_DIR = os.path.join(DATA, "reports")
 LOG_DIR = os.path.join(DATA, "logs")
 LIBRARY = A.library_root()
-ARCHIVE = os.path.join(ROOT, "归档_非现行有效")
+ARCHIVE = os.path.join(ROOT, "归档", "非现行有效")
 RECONCILE = os.path.join(DATA, "reconcile_result.json")
 
 ILLEGAL = re.compile(r'[\\/:*?"<>|\r\n\t]')
+
+# 中文 Windows 终端默认 GBK：子进程若按 GBK 输出、父进程按 UTF-8 解码，会把无法表示的
+# 字符带进日志，print 时抛 UnicodeEncodeError 直接中断同步（实测会在建索引那一步崩）。
+# 统一口径：子进程强制 UTF-8 输出；父进程输出遇不可编码字符只替换、不抛错。
+try:
+    sys.stdout.reconfigure(errors="replace")
+except Exception:
+    pass
 
 
 def log(msg):
@@ -65,7 +73,9 @@ def safe_name(title):
 def run_step(script, extra=None, brief=False):
     cmd = [sys.executable, os.path.join(HERE, script)] + (extra or [])
     log("执行 %s" % script)
-    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    env = dict(os.environ)
+    env.setdefault("PYTHONIOENCODING", "utf-8")   # 子脚本一律 UTF-8 输出，父进程按 UTF-8 解码
+    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     if p.stdout:
         lines = [x for x in p.stdout.strip().splitlines() if x.strip()]
         if brief and len(lines) > 12:

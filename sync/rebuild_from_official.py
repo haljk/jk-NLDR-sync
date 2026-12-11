@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """按官方 Word 原件重建本机法律法规库。
 
-做法：把现有 `国家法律法规数据库/` 整目录搬到 `归档_旧版本/<时间戳>/` 下留底
+做法：把现有 `国家法律法规数据库/` 整目录搬到 `归档/旧版本/<时间戳>/` 下留底
 （不删除、可随时复原），然后按官方「现行有效」目录重新铺一份：
 每个官方条目取 `data/cache/official/<bbbs>.docx`（旧版 .doc 取 `data/cache/converted/`），
 按官方分类落到对应类别目录，文件名 = 官方标题。
@@ -34,7 +34,7 @@ CACHE = os.path.join(DATA, "cache", "official")
 CONVERTED = os.path.join(DATA, "cache", "converted")
 CATALOG = os.path.join(DATA, "official_catalog.json")
 LIBRARY = A.library_root()
-ARCHIVE_ROOT = os.path.join(ROOT, "归档_旧版本")
+ARCHIVE_ROOT = os.path.join(ROOT, "归档", "旧版本")
 REPORT_DIR = os.path.join(DATA, "reports")
 ILLEGAL = re.compile(r'[\\/:*?"<>|\r\n\t]')
 CATS = ["01 宪法", "02 法律", "03 行政法规", "04 监察法规", "05 地方法规", "06 司法解释"]
@@ -192,7 +192,7 @@ def main():
     md.append("## 与重建前的差别\n")
     md.append("- 重建前 1472 部，重建后 %d 部，净增 %d 部（官方现行有效但原来没有的）。" % (len(manifest), len(manifest) - 1472))
     md.append("- 全部文件改为官方 Word 原样内容，正文完整、章节与条文与官网一致。")
-    md.append("- 旧库整体移入 `%s`，可随时复原。\n" % (os.path.relpath(backup, ROOT) if os.path.exists(backup) else "归档_旧版本"))
+    md.append("- 旧库整体移入 `%s`，可随时复原。\n" % (os.path.relpath(backup, ROOT) if os.path.exists(backup) else "归档/旧版本"))
     if failed:
         md.append("## 未能写入的文件\n")
         for t, e in failed[:40]:
