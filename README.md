@@ -53,4 +53,5 @@ AGENTS.md               会话工作规则（动手前必读）
 ## 远程仓库
 
 https://github.com/haljk/jk-NLDR-sync.git —— 只放代码与文档，不放法规数据（数据可由脚本重新拉取生成）。
-本地目录当前未初始化 `.git`，需要留版本时自行 `git init` 并关联该仓库。
+本目录已是该仓库的 git 工作副本（`origin` 指向上述地址），`国家法律法规数据库/`、`归档/`、`data/` 均被忽略，
+换行口径由 `.gitattributes` 固定（批处理、脚本检出为 CRLF）。
