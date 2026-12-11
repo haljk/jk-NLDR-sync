@@ -9,6 +9,11 @@
 
 不承担：案例库同步、AgentFlow 流程编排、对外交付材料制作。相关请求转到对应专项目录。
 
+- **项目英文名**：NLDR-Sync（National Database of Laws and Regulations · Sync）
+- **远程仓库**：https://github.com/haljk/jk-NLDR-sync.git （只放代码与文档，不含法规数据）
+- 仓库里没有 `国家法律法规数据库/`、`data/`、`归档_*/`、`_probe/`：这些都能由脚本从官网重新拉取生成，
+  换机器时克隆下来直接跑 `python sync\daily_sync.py` 即可，六类目录会自动建好。
+
 ## 2. 唯一数据源
 
 - 数据源只有一处：**国家法律法规数据库** https://flk.npc.gov.cn
